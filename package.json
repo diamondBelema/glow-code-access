@@ -1,0 +1,12 @@
+{
+  "name": "glow-code-access",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One-time, email-bound, single-device access links in front of a Canva product link",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

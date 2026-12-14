@@ -1,0 +1,18 @@
+# Render Blueprint: push this repo to GitHub, then in Render choose
+# "New +" -> "Blueprint" and pick the repo. Free web service.
+# NOTE: the free tier has an ephemeral filesystem — data.json (issued links)
+# resets on redeploy/restart. Generate links close to sending them, and read
+# the README "making it durable" section before relying on it long-term.
+services:
+  - type: web
+    name: glow-code-access
+    runtime: node
+    buildCommand: "npm install --omit=dev || true"
+    startCommand: "node server.js"
+    envVars:
+      - key: TARGET_URL
+        value: https://canva.link/x0gb0iq53d6xssu
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ADMIN_PASSWORD
+        sync: false   # you set this in the Render dashboard; never commit it
